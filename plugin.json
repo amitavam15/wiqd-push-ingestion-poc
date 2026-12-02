@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wiqd-push-ingestion-poc",
+  "version": "0.1.0",
+  "description": "Synthetic plugin for testing local WIQD import and offline source validation.",
+  "homepage": "https://github.com/amitavam15/wiqd-push-ingestion-poc",
+  "repository": "https://github.com/amitavam15/wiqd-push-ingestion-poc"
+}
