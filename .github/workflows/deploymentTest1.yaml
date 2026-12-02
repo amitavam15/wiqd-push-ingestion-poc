@@ -1,0 +1,33 @@
+name: Manual deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      version:
+        description: Version to deploy
+        required: true
+        type: string
+      dry_run:
+        description: Preview without deploying
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show selected values
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          printf 'Target: %s\nVersion: %s\nDry run: %s\n' \
+            "$TARGET" "$VERSION" "$DRY_RUN"
